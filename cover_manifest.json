@@ -1,0 +1,280 @@
+{
+  "series_ko": "보면서 배우는 NumPy",
+  "title_ko": "보면서 배우는 NumPy — 하루·시아·모아의 배열 수업",
+  "site_title": "보면서 배우는 NumPy — 하루·시아·모아의 배열 수업",
+  "site_url": "https://adminmrobo.github.io/numpy_basic_lab/",
+  "ontology": {
+    "pages": [
+      {
+        "path": "index.html",
+        "kg": true,
+        "export": true
+      }
+    ],
+    "files": []
+  },
+  "i18n": {
+    "langs": [
+      "ko"
+    ],
+    "pages": {
+      "ko": 2
+    },
+    "readme_langs": [
+      "ko"
+    ]
+  },
+  "languages": [
+    "ko"
+  ],
+  "items": [
+    {
+      "id": "cover",
+      "role": "cover",
+      "path": "assets/img/cover.webp",
+      "size": [
+        1600,
+        900
+      ],
+      "characters": [
+        "doc",
+        "asst",
+        "fly",
+        "jupanbot",
+        "sia",
+        "moa",
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "robot": "jupanbot-v2",
+      "prompt_en": "Website top cover illustration, wide 16:9.\nArt style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene: a bright study corner ",
+      "source_of": null,
+      "status": "pending"
+    },
+    {
+      "id": "og",
+      "role": "og",
+      "path": "assets/img/og.webp",
+      "size": [
+        1200,
+        630
+      ],
+      "characters": [
+        "doc",
+        "asst",
+        "fly",
+        "jupanbot",
+        "sia",
+        "moa",
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "robot": "jupanbot-v2",
+      "prompt_en": null,
+      "source_of": "cover",
+      "status": "pending"
+    },
+    {
+      "id": "scene_p1",
+      "role": "scene",
+      "path": "assets/img/scene_p1.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "asst",
+        "x1"
+      ],
+      "robot": null,
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: a lab desk split into two halves. On the left half, a pair o",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    },
+    {
+      "id": "scene_p2",
+      "role": "scene",
+      "path": "assets/img/scene_p2.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "asst",
+        "x1"
+      ],
+      "robot": null,
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: a transparent display case on a lab table holds a neat 2-by-",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    },
+    {
+      "id": "scene_p3",
+      "role": "scene",
+      "path": "assets/img/scene_p3.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "asst",
+        "x1"
+      ],
+      "robot": null,
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: a long row of seven blocks of different heights lies on a la",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    },
+    {
+      "id": "exam_p3",
+      "role": "scene",
+      "path": "assets/img/exam_p3.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "fly",
+        "asst"
+      ],
+      "robot": null,
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: an exam room corner of the lab. A large blank exam sheet is ",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    },
+    {
+      "id": "scene_p4",
+      "role": "scene",
+      "path": "assets/img/scene_p4.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "sia",
+        "x2"
+      ],
+      "robot": null,
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: a long ribbon of twelve colored blocks flows through the air",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    },
+    {
+      "id": "scene_p5",
+      "role": "scene",
+      "path": "assets/img/scene_p5.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "sia",
+        "x2",
+        "jupanbot"
+      ],
+      "robot": "jupanbot-v2",
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: in the center, a vertical column of two purple blocks and a ",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    },
+    {
+      "id": "scene_p6",
+      "role": "scene",
+      "path": "assets/img/scene_p6.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "sia",
+        "x2"
+      ],
+      "robot": null,
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: two identical 2-by-3 tables of blocks sit on a lab bench und",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    },
+    {
+      "id": "exam_p6",
+      "role": "scene",
+      "path": "assets/img/exam_p6.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "jupanbot",
+        "sia"
+      ],
+      "robot": "jupanbot-v2",
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: a quiz desk in the lab. On the right, a boxy beige retro CRT",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    },
+    {
+      "id": "scene_p7",
+      "role": "scene",
+      "path": "assets/img/scene_p7.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "moa",
+        "x3"
+      ],
+      "robot": null,
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: a tea table in the lab with a pink teapot and a long blank r",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    },
+    {
+      "id": "scene_p8",
+      "role": "scene",
+      "path": "assets/img/scene_p8.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "moa",
+        "x3"
+      ],
+      "robot": null,
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: a small wall-mounted thermometer sensor with a cable feeds a",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    },
+    {
+      "id": "exam_p8",
+      "role": "scene",
+      "path": "assets/img/exam_p8.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "characters": [
+        "doc",
+        "moa"
+      ],
+      "robot": null,
+      "prompt_en": "Art style (required, always): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (NOT a small image blown up into big square blocks), rich detail in faces, hair, hands, clothes and props, bold dark outline, 2-3 tone shading, small highlights; no smooth gradients, no painterly, vector, watercolor or 3D look. Bright daytime laboratory with white walls and large windows, soft natural light. Arrays are shown only as grids of colored blocks. Match the attached reference characters exactly.\nScene, 3:2: on a blank whiteboard in the background, eight small block-g",
+      "source_of": null,
+      "status": "pending",
+      "embedded_in": "index.html"
+    }
+  ],
+  "updated": "2026-11-28"
+}
