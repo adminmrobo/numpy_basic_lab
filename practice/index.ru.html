@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "numpy_basic_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Практический полигон — NumPy по примерам</title>
+<meta name="description" content="Последняя глава «Учимся NumPy по примерам». Три сцены: продажи кафе, очистка данных с датчиков, согласование форм. Здесь вы сами управляете расчётами массивов.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Практический полигон — NumPy по примерам">
+<meta property="og:image" content="../assets/img/og.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--panel:#f6f8fa;--panel2:#eef2f6;--rule:#d5dbe2;--text:#16212b;--muted:#5b6874;
+  --gfp:#13733a;--eye:#c9302c;--amber:#a35c00;--info:#1e55c8;--stain:#9b3fb5;
+  --gfp-soft:#e7f5ec;--eye-soft:#fcebea;--amber-soft:#fdf3e1;--info-soft:#e6eefb;
+  --c-doc:#7a3fd6;--c-asst:#c42a6e;--c-fly:#c93030;--c-robo:#0b7a86;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+nav.top{position:sticky;top:0;z-index:9;height:54px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:12px;height:54px}
+nav.top a{color:var(--text);text-decoration:none;font-weight:700}
+nav.top a b{color:var(--info)}
+nav.top .back{margin-left:auto;font-weight:400;font-size:14px;color:var(--muted)}
+h1{font-size:clamp(28px,4.4vw,44px);margin:28px 0 4px;line-height:1.25}
+.lead{color:#2a3843;margin:0 0 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.tabs button{appearance:none;font:inherit;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.sit{background:var(--eye-soft);border:1px solid #f0c6c3;border-radius:12px;padding:12px 16px;margin:10px 0}
+.sit b{color:var(--eye)}
+.grid2{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.grid2>div,.charts>div{min-width:0}
+.panel{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:#fff}
+.panel h3{margin:0 0 8px;font-size:16px}
+.ctl{margin:10px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:14px}
+.ctl label b{font-family:var(--mono)}
+.ctl input[type=range]{width:100%}
+.env{border-left:4px solid var(--gfp);padding-left:10px}
+.env h4{color:var(--gfp);margin:6px 0 0;font-size:14px}
+.dec{border-left:4px solid var(--info);padding-left:10px;margin-top:12px}
+.dec h4{color:var(--info);margin:6px 0 0;font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.seg button{appearance:none;font:inherit;font-size:14px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--info);border-color:var(--info);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.kpi{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--panel)}
+.kpi span{font-size:12px;color:var(--muted);display:block}
+.kpi b{font-size:20px;font-family:var(--mono)}
+.kpi.good{background:var(--gfp-soft);border-color:#9fd1b1}.kpi.good b{color:var(--gfp)}
+.kpi.bad{background:var(--eye-soft);border-color:#e2a29f}.kpi.bad b{color:var(--eye)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.charts .panel{padding:10px}
+.charts h4{margin:0 0 4px;font-size:14px;color:var(--muted)}
+svg{width:100%;height:auto;display:block}
+.code{font:13.5px/1.6 var(--mono);background:#fbfcfd;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;white-space:pre;overflow-x:auto;margin:12px 0}
+.err{color:var(--eye)}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.say{display:flex;gap:8px;align-items:flex-start}
+.say img{width:52px;height:52px;border-radius:10px;border:2px solid var(--cc);background:#fff;flex:none;object-fit:contain}
+.say div{border:1px solid var(--rule);border-left:4px solid var(--cc);border-radius:10px;padding:4px 10px;font-size:14px;background:#fff;min-width:0}
+.say div b{display:block;font-size:12px;color:var(--cc)}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.missions{display:grid;gap:6px;margin:10px 0}
+.mis{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.mis .st{font-size:20px;line-height:1.2;flex:none}
+.mis.ok{background:var(--gfp-soft);border-color:#9fd1b1}
+.mis small{color:var(--muted);display:block}
+.back2{font-size:14px;color:var(--muted)}
+.wrapup{background:var(--amber-soft);border:1px solid #efd8ad;border-radius:12px;padding:14px 18px;margin:24px 0}
+footer{color:var(--muted);font-size:14px;padding:30px 0 50px;border-top:1px solid var(--rule);margin-top:30px}
+footer a{color:var(--muted)}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.charts,.cast{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Практический полигон — NumPy по примерам">
+<meta name="dc.title" content="Практический полигон — NumPy по примерам">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="NumPy с наблюдением — урок Хару, Сии и Моа">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a href="../">Учимся <b>NumPy</b> по примерам</a><span style="color:var(--muted)">· последняя глава</span><a class="back" href="../#outro">← К основному тексту</a></div></nav>
+<main class="wrap">
+  <h1>Последняя глава · практический полигон</h1>
+  <p class="lead">Здесь вы применяете изученные команды на виртуальном бизнесе. <b style="color:var(--gfp)">Зелёным</b> отмечены неизменяемые условия (клиенты, погода, поломки), <b style="color:var(--info)">синим</b> — ваши решения. При каждом изменении код NumPy внизу меняется тоже.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="scene"></div>
+  <div class="wrapup">
+    <b>Вопросы, которые задают все три сцены</b> — одна и та же группа чисел может давать разные выводы в зависимости от того, по какой оси её свернуть, как обработать пустые значения и в каком виде её расположить. Вычисления NumPy выполняет за секунду, но <b>выбрать, что именно считать, и проверить, что результат выглядит правдоподобно, — задача для вас</b>.<br>
+    <span style="font-size:14px;color:var(--muted)">Ограничения модели: реакция спроса и шум датчиков упрощены для объяснения. Числа учебные и не являются рекомендациями по бизнесу или инвестициям.</span>
+  </div>
+</main>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, соответствия биологии, утверждения и открытые вопросы, встречавшиеся на странице. Ищите, нажимайте на пункт, чтобы увидеть связи с соседними, и возвращайтесь к тексту по кнопке «Перейти к объяснению».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачать указатель знаний вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice/index", "nodes": [{"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "Practice Room", "ru": "Тренировочная площадка"}, "page": "practice/index", "anchor": "#tabs", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "배운 NumPy 명령어를 가상 사업장에서 직접 조작해 보며 써 보는 마지막 장이다.", "ru": "Последняя глава: на виртуальном предприятии вы сами управляете изученными командами NumPy и применяете их на практике."}}, {"id": "lab:concept/environment-vs-decision", "type": "Concept", "label": {"ko": "환경과 내 결정", "en": "Environment vs Decision", "ru": "Среда и моё решение"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "초록색은 바꿀 수 없는 환경(손님, 날씨, 고장)이고 파랑색은 내가 정하는 결정이다.", "ru": "Зелёное — среда, которую изменить нельзя (клиенты, погода, поломки), синее — решения, которые принимаю я."}}, {"id": "lab:method/numpy-array-summary", "type": "Method", "label": {"ko": "NumPy 배열 요약", "en": "NumPy Array Summarization", "ru": "Сводка массива NumPy"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "같은 숫자 묶음도 어느 축으로 요약하느냐에 따라 결론이 달라진다.", "ru": "Один и тот же набор чисел приводит к разным выводам в зависимости от того, по какой оси его сводить."}}, {"id": "lab:method/missing-value-handling", "type": "Method", "label": {"ko": "빈 값 처리", "en": "Missing Value Handling", "ru": "Обработка пропусков"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "데이터의 빈 값을 어떻게 다루느냐에 따라 계산 결과와 결론이 달라진다.", "ru": "Результат расчёта и вывод зависят от того, как обращаться с пропущенными значениями в данных."}}, {"id": "lab:concept/array-shape", "type": "Concept", "label": {"ko": "배열의 모양", "en": "Array Shape", "ru": "Форма массива"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "숫자들을 어떤 모양으로 놓느냐에 따라 같은 데이터에서도 다른 결론이 나온다.", "ru": "В зависимости от того, в какую форму уложены числа, из одних и тех же данных получаются разные выводы."}}, {"id": "lab:concept/result-sanity-check", "type": "Concept", "label": {"ko": "결과 타당성 확인", "en": "Result Sanity Check", "ru": "Проверка правдоподобия результата"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "계산은 NumPy가 하지만 무엇을 계산할지 고르고 결과가 그럴듯한지 확인하는 일은 사용자의 몫이다.", "ru": "Считает NumPy, но выбрать, что считать, и проверить, правдоподобен ли результат, должен пользователь."}}, {"id": "lab:limitation/simplified-model", "type": "Limitation", "label": {"ko": "단순화된 모형의 한계", "en": "Simplified Model Limitation", "ru": "Пределы упрощённой модели"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "수요 반응과 센서 잡음은 설명을 위해 단순하게 만든 식이며 숫자는 교육용 예시다.", "ru": "Реакция спроса и шум датчика — упрощённые для объяснения формулы, а числа — учебные примеры."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Noise", "ru": "Шум"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "센서 잡음은 이 연습장에서 설명용으로 단순하게 만든 식으로 표현된다.", "ru": "Шум датчика на этой площадке выражен упрощённой для объяснения формулой."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "Demand", "ru": "Спрос"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "수요 반응은 연습장에서 설명을 위해 단순하게 만든 식으로 다뤄진다.", "ru": "Реакция спроса на площадке описана упрощённой для объяснения формулой."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "ru": "Метрики точности и функции потерь"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering", "ru": "Конструирование признаков"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/generalization", "type": "Topic", "label": {"ko": "일반화·과적합", "en": "Generalization and overfitting", "ru": "Обобщение и переобучение"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/linear-algebra", "type": "Topic", "label": {"ko": "선형대수", "en": "Linear algebra", "ru": "Линейная алгебра"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/probability-statistics", "type": "Topic", "label": {"ko": "확률·통계", "en": "Probability and statistics", "ru": "Вероятность и статистика"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility", "ru": "Воспроизводимость"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems", "ru": "На правилах vs на обучении"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}], "edges": [{"s": "lab:concept/practice-room", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#tabs", "confidence": "low"}, {"s": "lab:concept/environment-vs-decision", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#scene", "confidence": "low"}, {"s": "lab:method/numpy-array-summary", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#scene", "confidence": "low"}, {"s": "lab:method/missing-value-handling", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/array-shape", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/result-sanity-check", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#scene", "confidence": "low"}, {"s": "lab:limitation/simplified-model", "p": "lab:broader", "o": "lab:topic/generalization", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/practice-room", "p": "lab:partOf", "o": "lab:method/numpy-array-summary", "anchor": "#tabs", "confidence": "low"}, {"s": "lab:method/numpy-array-summary", "p": "lab:contrastsWith", "o": "lab:concept/array-shape", "anchor": "#scene", "confidence": "low"}, {"s": "lab:method/numpy-array-summary", "p": "lab:evaluatedBy", "o": "lab:concept/result-sanity-check", "anchor": "#scene", "confidence": "low"}, {"s": "lab:method/missing-value-handling", "p": "lab:evaluatedBy", "o": "lab:concept/result-sanity-check", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/mc-noise", "p": "lab:partOf", "o": "lab:limitation/simplified-model", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/demand", "p": "lab:partOf", "o": "lab:limitation/simplified-model", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/environment-vs-decision", "p": "lab:appliesIn", "o": "lab:concept/practice-room", "anchor": "#scene", "confidence": "low"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실전 연습장 — 보면서 배우는 NumPy","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"보면서 배우는 NumPy — 하루·시아·모아의 배열 수업","schema:about":[{"@id":"lab:concept/practice-room"},{"@id":"lab:concept/environment-vs-decision"},{"@id":"lab:method/numpy-array-summary"},{"@id":"lab:method/missing-value-handling"},{"@id":"lab:concept/array-shape"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"Practice Room","@language":"en"}],"skos:definition":[{"@value":"배운 NumPy 명령어를 가상 사업장에서 직접 조작해 보며 써 보는 마지막 장이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#tabs","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}],"lab:partOf":[{"@id":"lab:method/numpy-array-summary"}]},{"@id":"lab:concept/environment-vs-decision","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"환경과 내 결정","@language":"ko"},{"@value":"Environment vs Decision","@language":"en"}],"skos:definition":[{"@value":"초록색은 바꿀 수 없는 환경(손님, 날씨, 고장)이고 파랑색은 내가 정하는 결정이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}],"lab:appliesIn":[{"@id":"lab:concept/practice-room"}]},{"@id":"lab:method/numpy-array-summary","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"NumPy 배열 요약","@language":"ko"},{"@value":"NumPy Array Summarization","@language":"en"}],"skos:definition":[{"@value":"같은 숫자 묶음도 어느 축으로 요약하느냐에 따라 결론이 달라진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}],"lab:contrastsWith":[{"@id":"lab:concept/array-shape"}],"lab:evaluatedBy":[{"@id":"lab:concept/result-sanity-check"}]},{"@id":"lab:method/missing-value-handling","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"빈 값 처리","@language":"ko"},{"@value":"Missing Value Handling","@language":"en"}],"skos:definition":[{"@value":"데이터의 빈 값을 어떻게 다루느냐에 따라 계산 결과와 결론이 달라진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}],"lab:evaluatedBy":[{"@id":"lab:concept/result-sanity-check"}]},{"@id":"lab:concept/array-shape","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배열의 모양","@language":"ko"},{"@value":"Array Shape","@language":"en"}],"skos:definition":[{"@value":"숫자들을 어떤 모양으로 놓느냐에 따라 같은 데이터에서도 다른 결론이 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}]},{"@id":"lab:concept/result-sanity-check","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"결과 타당성 확인","@language":"ko"},{"@value":"Result Sanity Check","@language":"en"}],"skos:definition":[{"@value":"계산은 NumPy가 하지만 무엇을 계산할지 고르고 결과가 그럴듯한지 확인하는 일은 사용자의 몫이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:limitation/simplified-model","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"단순화된 모형의 한계","@language":"ko"},{"@value":"Simplified Model Limitation","@language":"en"}],"skos:definition":[{"@value":"수요 반응과 센서 잡음은 설명을 위해 단순하게 만든 식이며 숫자는 교육용 예시다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/generalization"}],"skos:broader":[{"@id":"lab:topic/generalization"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Noise","@language":"en"}],"skos:definition":[{"@value":"센서 잡음은 이 연습장에서 설명용으로 단순하게 만든 식으로 표현된다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}],"lab:partOf":[{"@id":"lab:limitation/simplified-model"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"Demand","@language":"en"}],"skos:definition":[{"@value":"수요 반응은 연습장에서 설명을 위해 단순하게 만든 식으로 다뤄진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}],"lab:partOf":[{"@id":"lab:limitation/simplified-model"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/generalization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"일반화·과적합","@language":"ko"},{"@value":"Generalization and overfitting","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/linear-algebra","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"선형대수","@language":"ko"},{"@value":"Linear algebra","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/probability-statistics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률·통계","@language":"ko"},{"@value":"Probability and statistics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Практический полигон — NumPy по примерам", "number": "01", "series": "NumPy с наблюдением — урок Хару, Сии и Моа", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/practice-room", "lab:concept/environment-vs-decision", "lab:method/numpy-array-summary", "lab:method/missing-value-handling", "lab:concept/array-shape"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/numpy_basic_lab/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). NumPy наглядно — уроки о массивах от Хару, Сии и Моа.", "title_ko": "실전 연습장 — 보면서 배우는 NumPy", "series_ko": "보면서 배우는 NumPy — 하루·시아·모아의 배열 수업", "suggestedCitation_ko": "안상선 (2026). 보면서 배우는 NumPy — 하루·시아·모아의 배열 수업.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · генеральный директор M-Robo · персонажи © Ан Сансун</div></footer>
+<script>
+(function(){
+"use strict";
+function $(s,r){return (r||document).querySelector(s)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var NAMES={doc:"Доктор",asst:"Ассистент Хару",fly:"Исследователь-дрозофила",robo:"АбаБот"};
+function say(who,mood,text){return '<div class="say" data-who="'+who+'"><img src="../assets/chars/'+who+'_'+mood+'.webp" alt="" aria-hidden="true"><div><b>'+NAMES[who]+'</b>'+text+'</div></div>'}
+function rng(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function fmt(n,d){if(!isFinite(n))return isNaN(n)?"nan":(n>0?"inf":"-inf");return Number(n).toLocaleString("ko-KR",{maximumFractionDigits:d==null?0:d,minimumFractionDigits:d||0})}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+function bars(vals,labels,hi,color,unit){var W=460,H=200,pad=30,mx=Math.max.apply(null,vals.concat([1]));var bw=(W-pad-10)/vals.length;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="столбчатая диаграмма">';s+='<line x1="'+pad+'" y1="'+(H-24)+'" x2="'+W+'" y2="'+(H-24)+'" stroke="#9aa7b4"/>';
+  vals.forEach(function(v,i){var h=(H-50)*v/mx;var x=pad+i*bw+4;s+='<rect x="'+x+'" y="'+(H-24-h)+'" width="'+(bw-8)+'" height="'+h+'" rx="3" fill="'+(i===hi?"#13733a":color)+'"/>';
+    s+='<text x="'+(x+(bw-8)/2)+'" y="'+(H-8)+'" font-size="12" text-anchor="middle" fill="#5b6874">'+labels[i]+'</text>';
+    s+='<text x="'+(x+(bw-8)/2)+'" y="'+(H-28-h)+'" font-size="11" text-anchor="middle" fill="#16212b">'+fmt(v/(unit||1),unit?1:0)+'</text>'});
+  return s+'</svg>'}
+function heat(M,rowL,colL,fmtf){var R=M.length,C=M[0].length,cw=Math.min(52,420/C),ch=26,W=60+C*cw,H=24+R*ch;var mx=Math.max.apply(null,[].concat.apply([],M).filter(isFinite).concat([1]));
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="тепловая карта таблицы">';colL.forEach(function(c,j){s+='<text x="'+(60+j*cw+cw/2)+'" y="16" font-size="11" text-anchor="middle" fill="#5b6874">'+c+'</text>'});
+  M.forEach(function(r,i){s+='<text x="54" y="'+(24+i*ch+17)+'" font-size="11" text-anchor="end" fill="#5b6874">'+rowL[i]+'</text>';r.forEach(function(v,j){var a=isFinite(v)?0.12+0.78*v/mx:0;s+='<rect x="'+(60+j*cw+1)+'" y="'+(24+i*ch+1)+'" width="'+(cw-2)+'" height="'+(ch-2)+'" rx="3" fill="rgba(30,85,200,'+a.toFixed(2)+')" stroke="#d5dbe2"/>';
+    s+='<text x="'+(60+j*cw+cw/2)+'" y="'+(24+i*ch+17)+'" font-size="10.5" text-anchor="middle" fill="'+(a>0.55?"#fff":"#16212b")+'">'+fmtf(v)+'</text>'})});return s+'</svg>'}
+function slider(id,lab,min,max,step,val,unit){return '<div class="ctl"><label for="'+id+'">'+lab+' <b id="'+id+'v"></b></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></div>'}
+
+/* ───────── 장면 1: 카페 매출 (브로드캐스팅 · axis · argmax) ───────── */
+var DAYS=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],MENU=["Американо","Латте","Печенье"],REF=[4500,5000,3000];
+var BASE=[[40,35,38,42,50,70,65],[25,22,24,27,33,48,45],[15,12,14,16,22,35,30]];
+function cafe(root){
+  root.innerHTML='<div class="sit"><b>Ситуация</b> — у кафе Koi есть записи продаж за неделю (3 позиции меню × 7 дней). Если поднять цену, выручка с чашки растёт, но посетителей становится меньше. Найдите цену, при которой недельная выручка максимальна. <span class="back2">Где учили: <a href="../#broadcast">раздел 5, broadcasting</a> · <a href="../#sum_axis">раздел 6, суммы и оси</a> · <a href="../#min_max_arg">argmax</a></span></div>'+
+  '<div class="grid2"><div class="panel"><h3>Панель управления</h3><div class="env"><h4>Окружение (условия, которые нельзя менять)</h4>'+slider("wk","Коэффициент выходных посетителей",1,2,0.1,1.2)+slider("rain","Дождливая среда (снижение посетителей, %)",0,60,5,0)+'</div>'+
+  '<div class="dec"><h4>Моё решение · цена (₩)</h4>'+MENU.map(function(m,i){return slider("p"+i,m,1500,7000,100,[6200,6500,1800][i])}).join("")+'</div>'+
+  '<div class="dec"><h4>Викторина · У какого меню самая большая сумма по строкам? (axis=1)</h4><div class="seg" id="pick">'+MENU.map(function(m,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+m+'</button>'}).join("")+'</div></div></div>'+
+  '<div><div class="kpis" id="k"></div><div class="charts"><div class="panel"><h4>Таблица выручки: меню × день (тыс. вон)</h4><div id="h"></div></div><div class="panel"><h4>Выручка по дням = sum(axis=0) (тыс. вон)</h4><div id="b"></div></div></div>'+
+  '<div class="code" id="code"></div><div class="cast" id="cast"></div><h3 style="margin:8px 0 0">Миссии</h3><div class="missions" id="mis"></div></div></div>';
+  var touched=false,picked=-1,wkSeen=false;
+  function demand(p,ref){return Math.max(0,1.6-p/ref)}   // 가격 반응 (설명용 단순 식)
+  function calc(P,wk,rain){var mult=DAYS.map(function(d,j){return (j>=5?wk:1)*(j===2?1-rain/100:1)});
+    var Q=BASE.map(function(r,i){return r.map(function(b,j){return b*mult[j]*demand(P[i],REF[i])})});
+    var Rv=Q.map(function(r,i){return r.map(function(q){return q*P[i]})});
+    var day=DAYS.map(function(d,j){return sum(Rv.map(function(r){return r[j]}))});var menu=Rv.map(sum);return {Q:Q,R:Rv,day:day,menu:menu,total:sum(menu)}}
+  function upd(){var wk=+$("#wk").value,rain=+$("#rain").value,P=[0,1,2].map(function(i){return +$("#p"+i).value});
+    $("#wkv").textContent="×"+wk.toFixed(1);$("#rainv").textContent=rain+"%";P.forEach(function(p,i){$("#p"+i+"v").textContent=fmt(p)+"₩"});
+    if(wk>=1.6)wkSeen=true;
+    var r=calc(P,wk,rain);var opt=calc(REF.map(function(x){return 0.8*x}),wk,rain);var ratio=r.total/opt.total;var best=r.day.indexOf(Math.max.apply(null,r.day));var bestMenu=r.menu.indexOf(Math.max.apply(null,r.menu));
+    $("#k").innerHTML='<div class="kpi '+(ratio>=.98?"good":ratio<.85?"bad":"")+'"><span>Недельная выручка</span><b>'+fmt(r.total/1e4,1)+'тыс.</b></div><div class="kpi"><span>Относительно оптимума</span><b>'+fmt(ratio*100,1)+'%</b></div><div class="kpi"><span>День максимума argmax</span><b>'+DAYS[best]+'</b></div><div class="kpi"><span>Среднее за день mean</span><b>'+fmt(r.total/7/1e4,1)+'тыс.</b></div>';
+    $("#h").innerHTML=heat(r.R,MENU,DAYS,function(v){return fmt(v/1e4,0)});$("#b").innerHTML=bars(r.day,DAYS,best,"#7fa3e6",1e4);
+    $("#code").textContent='import numpy as np\nbase = np.array('+JSON.stringify(BASE)+')      # 3 меню × 7 дней\nmult = np.array(['+DAYS.map(function(d,j){return ((j>=5?wk:1)*(j===2?1-rain/100:1)).toFixed(2)}).join(", ")+'])   # множитель дня (7,)\nprice = np.array(['+P.join(", ")+'])        # цена по меню (3,)\nref = np.array([4500, 5000, 3000])\nqty = base * mult * np.clip(1.6 - price / ref, 0, None)[:, None]   # (3,7)*(7,)*(3,1)\nrev = qty * price[:, None]               # выручка меню×день\nprint(rev.sum())                         # недельная выручка ≈ '+Math.round(r.total)+'\nprint(rev.sum(axis=0).argmax())          # день максимума = '+best+' ('+DAYS[best]+')\nprint(rev.sum(axis=1))                   # сумма по меню';
+    var cast=[];cast.push(say("asst","report","Недельная выручка "+fmt(r.total/1e4,1)+"тыс. вон, день максимума — "+DAYS[best]+"."));
+    cast.push(ratio>=.98?say("doc","judge","Почти оптимум. Это точка, где и повышение, и понижение цены уменьшают выручку."):say("doc","think","Ещё не оптимум. Меняйте цену по одному шагу и ищите, где выручка растёт."));
+    cast.push(P.some(function(p,i){return p>REF[i]*1.2})?say("robo","coin","Бип, а чем дороже, тем больше заработаем? Поднимайте ещё!"):say("robo","calc","Бип, клиенты × цена… считаю."));
+    cast.push(wkSeen?say("fly","point","Гостей по выходным стало больше, но оптимальная цена та же. Множитель умножается на все цены одинаково."):say("fly","point","Поднимите множитель выходных до 1.6 и проверьте, меняется ли оптимальная цена."));
+    $("#cast").innerHTML=cast.join("");
+    var m=[[touched&&ratio>=.98,"Поиск оптимума","Недельная выручка не ниже 98% оптимума (оптимальная цена около 80% базовой)"],
+           [touched&&wkSeen&&ratio>=.98,"Держится ли при изменении условий","Не ниже 98% оптимума даже при множителе выходных 1.6 и выше"],
+           [picked===bestMenu&&picked>=0,"Выбор оси","Угадать меню с наибольшей суммой по строкам (axis=1)"+(picked>=0&&picked!==bestMenu?" — Неверно! Нужно не по дням, а по направлению меню":"")]];
+    $("#mis").innerHTML=m.map(function(x){return '<div class="mis'+(x[0]?" ok":"")+'"><span class="st">'+(x[0]?"✅":"⬜")+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>'}).join("");
+    window.__cafe={ratio:ratio,best:best,bestMenu:bestMenu,m:m.map(function(x){return x[0]})}}
+  root.querySelectorAll("input").forEach(function(i){i.addEventListener("input",function(){touched=true;upd()})});
+  root.querySelectorAll("#pick button").forEach(function(b){b.onclick=function(){picked=+b.dataset.i;root.querySelectorAll("#pick button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});upd()}});
+  upd()}
+
+/* ───────── 장면 2: 센서 정리 (nan · inf · 마스크 · 평균) ───────── */
+function sensor(root){
+  root.innerHTML='<div class="sit"><b>Ситуация</b> — датчик температуры в лаборатории прислал 24 часовые записи. Настоящая средняя температура 22.0℃, но в записях есть пустые значения (nan), сбойные значения (inf) и выбросы. Выберите способ обработки и приблизьте среднее к истинному значению. <span class="back2">Где учили: <a href="../#nan_inf">Часть 8 Пустые значения и бесконечность</a> · <a href="../#mask">Часть 3 Маска</a></span></div>'+
+  '<div class="grid2"><div class="panel"><h3>Пульт</h3><div class="env"><h4>Среда</h4>'+slider("nz","Шум измерений (℃)",0.2,2,0.1,0.6)+slider("nn","Количество пустых значений (nan)",0,5,1,3)+'</div>'+
+  '<div class="dec"><h4>Моё решение · обработка пустых значений</h4><div class="seg" id="pol"><button type="button" data-v="keep" aria-pressed="true">Оставить mean</button><button type="button" data-v="zero" aria-pressed="false">Заполнить 0</button><button type="button" data-v="drop" aria-pressed="false">Убрать через isfinite</button></div></div>'+
+  '<div class="dec"><h4>Моё решение · граница выбросов (при удалении или заполнении)</h4>'+slider("th","Убирать значения выше этой температуры (℃)",25,90,1,90)+'</div></div>'+
+  '<div><div class="kpis" id="k"></div><div class="charts"><div class="panel"><h4>Записи по времени (красный = исключено из расчёта)</h4><div id="ts"></div></div><div class="panel"><h4>Среднее по расчёту и истинное 22.0℃</h4><div id="mb"></div></div></div>'+
+  '<div class="code" id="code"></div><div class="cast" id="cast"></div><h3 style="margin:8px 0 0">Миссии</h3><div class="missions" id="mis"></div></div></div>';
+  var pol="keep",touched=false,sawZero=false;
+  function data(nz,nn){var r=rng(7);var x=[];for(var i=0;i<24;i++){var u=r(),v=r();x.push(22+nz*Math.sqrt(-2*Math.log(u+1e-12))*Math.cos(6.2832*v))}
+    var spots=[3,9,14,19,21];for(var k=0;k<nn;k++)x[spots[k]]=NaN;x[11]=Infinity;x[17]=45;return x}
+  function upd(){var nz=+$("#nz").value,nn=+$("#nn").value,th=+$("#th").value;$("#nzv").textContent=nz.toFixed(1)+"℃";$("#nnv").textContent=nn+"шт.";$("#thv").textContent=th+"℃";
+    var x=data(nz,nn);var used=[],drop=[];
+    x.forEach(function(v,i){var w=v;if(pol==="zero"&&isNaN(w))w=0;
+      var bad=pol==="keep"?false:!(w<=th);   /* 그대로: 아무것도 빼지 않음. 나머지: nan·inf·기준 초과를 뺌 (w<=th가 거짓) */
+      if(bad)drop.push(i);else used.push(w)});
+    var mean=used.length?sum(used)/used.length:NaN;var err=Math.abs(mean-22);
+    if(pol==="zero"&&touched&&err>1)sawZero=true;
+    $("#k").innerHTML='<div class="kpi"><span>Значений в расчёте</span><b>'+used.length+' / 24</b></div><div class="kpi '+(isFinite(err)&&err<=.3?"good":"bad")+'"><span>Среднее по расчёту</span><b>'+fmt(mean,2)+'</b></div><div class="kpi '+(isFinite(err)&&err<=.3?"good":"bad")+'"><span>Отклонение от истины</span><b>'+(isFinite(err)?fmt(err,2):"Не вычислить")+'</b></div><div class="kpi"><span>Исключено</span><b>'+drop.length+'шт.</b></div>';
+    var W=460,H=200,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="График температуры по времени"><line x1="30" y1="'+(H-20)+'" x2="'+W+'" y2="'+(H-20)+'" stroke="#9aa7b4"/>';
+    function Y(v){return H-20-(Math.min(v,40)-10)/30*(H-40)}
+    s+='<line x1="30" x2="'+W+'" y1="'+Y(22)+'" y2="'+Y(22)+'" stroke="#13733a" stroke-dasharray="4 3"/><text x="34" y="'+(Y(22)-4)+'" font-size="11" fill="#13733a">истина 22</text>';
+    if(th<40)s+='<line x1="30" x2="'+W+'" y1="'+Y(th)+'" y2="'+Y(th)+'" stroke="#1e55c8" stroke-dasharray="2 3"/>';
+    x.forEach(function(v,i){var cx=36+i*(W-46)/23;var dr=drop.indexOf(i)>=0;
+      if(isNaN(v)){s+='<text x="'+cx+'" y="'+(H-26)+'" font-size="10" text-anchor="middle" fill="'+(pol==="zero"?"#a35c00":dr?"#c9302c":"#5b6874")+'">'+(pol==="zero"?"0":"nan")+'</text>'}
+      else if(!isFinite(v)){s+='<text x="'+cx+'" y="16" font-size="10" text-anchor="middle" fill="'+(dr?"#c9302c":"#5b6874")+'">inf</text>'}
+      else{s+='<circle cx="'+cx+'" cy="'+Y(v)+'" r="4.5" fill="'+(dr?"#c9302c":"#1e55c8")+'"/>'+(v>40?'<text x="'+cx+'" y="'+(Y(v)-8)+'" font-size="10" text-anchor="middle" fill="#5b6874">'+fmt(v)+'</text>':"")}});
+    $("#ts").innerHTML=s+'</svg>';
+    $("#mb").innerHTML=bars([isFinite(mean)?Math.max(0,Math.min(mean,60)):0,22],["Среднее по расчёту","Истина"],isFinite(err)&&err<=.3?0:-1,"#c9302c");
+    var code='import numpy as np\nx = np.array([...])                # 24 часовые записи (nan '+nn+', 1 inf, 1 значение 45.0)\n';
+    if(pol==="keep")code+='m = x.mean()                       # если есть nan, будет nan; если есть inf, будет inf\n';
+    if(pol==="zero")code+='y = np.where(np.isnan(x), 0, x)    # пустые значения в 0\nm = y[y <= '+th+'].mean()          # inf и выше '+th+'℃ убрать\n';
+    if(pol==="drop")code+='y = x[np.isfinite(x)]              # убрать nan и inf\nm = y[y <= '+th+'].mean()          # '+th+'℃ тоже убрать\n';
+    code+='print(m)                           # → '+fmt(mean,3);$("#code").textContent=code;
+    var c=[];c.push(say("asst","report","Из 24 записей посчитано "+used.length+"штук, средняя температура — "+fmt(mean,2)+"℃."));
+    c.push(isFinite(err)&&err<=.3?say("doc","judge","Отклонение от истины "+fmt(err,2)+"℃. Хорошо, что вы всё аккуратно разобрали."):say("doc","think",pol==="zero"?"Если заполнить пустые значения 0℃, появятся «очень холодные часы» и среднее упадёт.":"Среднее далеко от истины. Посмотрите на график, какое значение испортило расчёт."));
+    c.push(say("robo",th>=46?"coin":"calc",th>=46?"Бип, 45℃ тоже запись! Всё нужно учитывать для точности!":"Бип, считаю только то, что ниже линии."));
+    c.push(say("fly","point",th>=46?"Лаборатория 45℃? Сначала усомнитесь в этом значении. Понизьте границу.":"Слишком низкая граница отбросит и нормальные значения. Посмотрите, сколько убрано."));
+    $("#cast").innerHTML=c.join("");
+    var m=[[touched&&isFinite(err)&&err<=.3,"Приблизиться к истине","Разница среднего и истины не больше 0.3℃"],[sawZero,"Наблюдение ловушки","Выбрать «заполнить 0» и увидеть, как среднее сбивается больше чем на 1℃"],[touched&&nz>=1.5&&isFinite(err)&&err<=.5,"Даже при большом шуме","При шуме 1.5℃ и выше разница всё равно не больше 0.5℃"]];
+    $("#mis").innerHTML=m.map(function(x){return '<div class="mis'+(x[0]?" ok":"")+'"><span class="st">'+(x[0]?"✅":"⬜")+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>'}).join("");
+    window.__sensor={mean:mean,err:err,m:m.map(function(x){return x[0]})}}
+  root.querySelectorAll("input").forEach(function(i){i.addEventListener("input",function(){touched=true;upd()})});
+  root.querySelectorAll("#pol button").forEach(function(b){b.onclick=function(){pol=b.dataset.v;touched=true;root.querySelectorAll("#pol button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});upd()}});
+  upd()}
+
+/* ───────── 장면 3: 모양 맞추기 (reshape · axis) ───────── */
+function shape(root){
+  var MON=[]; (function(){var r=rng(11);for(var i=0;i<24;i++)MON.push(Math.round(80+30*Math.sin(i/12*6.283)+r()*20))})();
+  root.innerHTML='<div class="sit"><b>Ситуация</b> — пришли 24 ежемесячные выручки за 2 года в одну строку. Директор хочет суммы по кварталам и по годам. Выберите число строк, чтобы построить таблицу, и решите, по какой оси суммировать. <span class="back2">Где учили: <a href="../#reshape">Часть 4 reshape</a> · <a href="../#sum_axis">Часть 6 Суммы и оси</a></span></div>'+
+  '<div class="grid2"><div class="panel"><h3>Пульт</h3><div class="env"><h4>Среда</h4><p style="margin:4px 0;font-size:14px">Число элементов фиксировано: 24 (ежемесячная выручка, млн вон)</p></div>'+
+  '<div class="dec"><h4>Моё решение · форма</h4>'+slider("rows","Число строк (reshape(строки, -1))",1,24,1,4)+'</div><div class="dec"><h4>Моё решение · ось суммирования</h4><div class="seg" id="ax"><button type="button" data-v="0" aria-pressed="false">axis=0 (по столбцам)</button><button type="button" data-v="1" aria-pressed="true">axis=1 (по строкам)</button></div></div></div>'+
+  '<div><div class="kpis" id="k"></div><div class="charts"><div class="panel"><h4>Результат reshape</h4><div id="h"></div></div><div class="panel"><h4>Результат sum(axis)</h4><div id="b"></div></div></div>'+
+  '<div class="code" id="code"></div><div class="cast" id="cast"></div><h3 style="margin:8px 0 0">Миссии</h3><div class="missions" id="mis"></div></div></div>';
+  var ax=1,touched=false,sawErr=false,okQ=false,okY=false;
+  function upd(){var R=+$("#rows").value;$("#rowsv").textContent=R+"строк";var ok=24%R===0;var C=ok?24/R:0;
+    if(!ok&&touched)sawErr=true;
+    var code='import numpy as np\nmonth = np.array([...])     # 24 значения\nt = month.reshape('+R+', -1)\n';
+    if(!ok){$("#k").innerHTML='<div class="kpi bad"><span>shape</span><b>Ошибка</b></div><div class="kpi bad"><span>24 ÷ '+R+'</span><b>'+fmt(24/R,2)+'</b></div><div class="kpi"><span>Делится без остатка</span><b>Нет</b></div><div class="kpi"><span>Количество сумм</span><b>-</b></div>';
+      $("#h").innerHTML='<p class="err" style="font-family:var(--mono);font-size:13px">ValueError: cannot reshape array of size 24 into shape ('+R+',newaxis)</p>';$("#b").innerHTML="";
+      $("#code").innerHTML=code.replace(/</g,"&lt;")+'<span class="err"># ValueError: 24 не делится на '+R+'не делится на</span>';}
+    else{var T=[];for(var i=0;i<R;i++)T.push(MON.slice(i*C,(i+1)*C));var S=ax===0?T[0].map(function(_,j){return sum(T.map(function(r){return r[j]}))}):T.map(sum);
+      if(R===8&&ax===1&&touched)okQ=true;if(R===2&&ax===1&&touched)okY=true;
+      $("#k").innerHTML='<div class="kpi good"><span>shape</span><b>('+R+', '+C+')</b></div><div class="kpi"><span>axis</span><b>'+ax+'</b></div><div class="kpi"><span>Длина результата</span><b>'+S.length+'</b></div><div class="kpi"><span>Общая сумма (не меняется)</span><b>'+sum(S)+'</b></div>';
+      $("#h").innerHTML=heat(T,T.map(function(_,i){return "строк "+i}),T[0].map(function(_,j){return String(j)}),function(v){return v});
+      $("#b").innerHTML=bars(S,S.map(function(_,i){return (ax===0?"столбцов":"строк")+i}),-1,"#7fa3e6");
+      $("#code").textContent=code+'s = t.sum(axis='+ax+')       # форма ('+S.length+',)\nprint(s)'}
+    var c=[];c.push(ok?say("asst","report","("+R+", "+C+") — таблица. axis="+ax+", получится "+(ok?(ax===0?C:R):0)+"штуки."):say("asst","shock","24 делится на "+R+"Не делится на 5 без остатка, поэтому получилась ошибка."));
+    c.push(okQ&&okY?say("doc","judge","Вы построили и квартальные, и годовые суммы. Теперь вы понимаете и форму, и ось."):say("doc","think","В квартале три месяца — сколько должно быть строк? И по какой оси суммировать строку?"));
+    c.push(say("robo",ok?"calc":"blush",ok?"Бип, общая сумма не меняется при смене формы. Это точно!":"Бип… Я думал, достаточно увеличить строки."));
+    c.push(say("fly","point",ax===0?"При axis=0 строки исчезают. Точно ли это то, чего хочет директор?":"Сначала скажите, что означает одна строка. Тогда и выберете ось."));
+    $("#cast").innerHTML=c.join("");
+    var m=[[okQ,"Квартальные суммы","Построить форму (8, 3) и сложить по axis=1, чтобы получить 8 сумм по кварталам"],[sawErr,"Наблюдение ловушки","Выбрать число строк, на которое 24 не делится (например, 5), и увидеть ошибку"],[okY,"Годовые суммы","Из формы (2, 12) по axis=1 получить суммы за два года"]];
+    $("#mis").innerHTML=m.map(function(x){return '<div class="mis'+(x[0]?" ok":"")+'"><span class="st">'+(x[0]?"✅":"⬜")+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>'}).join("");
+    window.__shape={m:m.map(function(x){return x[0]})}}
+  $("#rows").addEventListener("input",function(){touched=true;upd()});
+  root.querySelectorAll("#ax button").forEach(function(b){b.onclick=function(){ax=+b.dataset.v;touched=true;root.querySelectorAll("#ax button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});upd()}});
+  upd()}
+
+var SCENES=[["cafe","☕ Выручка кафе",cafe],["sensor","🌡 Очистка данных датчика",sensor],["shape","🧩 Подбор формы",shape]];
+function open(key){var s=SCENES.filter(function(x){return x[0]===key})[0]||SCENES[0];$("#tabs").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.k===s[0]?"true":"false")});
+  var root=$("#scene");root.innerHTML="";var d=el("div");root.appendChild(d);s[2](d);if(location.hash!=="#"+s[0])history.replaceState(null,"","#"+s[0])}
+SCENES.forEach(function(s){var b=el("button",null,s[1]);b.type="button";b.setAttribute("role","tab");b.dataset.k=s[0];b.onclick=function(){open(s[0])};$("#tabs").appendChild(b)});
+window.addEventListener("hashchange",function(){open(location.hash.slice(1))});
+open(location.hash.slice(1));
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

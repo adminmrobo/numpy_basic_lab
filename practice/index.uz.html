@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "numpy_basic_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amaliy mashq maydoni — NumPy ni ko‘rib o‘rganish</title>
+<meta name="description" content="NumPy ni ko‘rib o‘rganishning oxirgi bo‘limi. Kafe savdosi, sensor ma’lumotini tozalash, shakllarni moslashtirish sahnalarida massiv hisoblarini o‘zingiz boshqarib ko‘rasiz.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Amaliy mashq maydoni — NumPy ni ko‘rib o‘rganish">
+<meta property="og:image" content="../assets/img/og.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--panel:#f6f8fa;--panel2:#eef2f6;--rule:#d5dbe2;--text:#16212b;--muted:#5b6874;
+  --gfp:#13733a;--eye:#c9302c;--amber:#a35c00;--info:#1e55c8;--stain:#9b3fb5;
+  --gfp-soft:#e7f5ec;--eye-soft:#fcebea;--amber-soft:#fdf3e1;--info-soft:#e6eefb;
+  --c-doc:#7a3fd6;--c-asst:#c42a6e;--c-fly:#c93030;--c-robo:#0b7a86;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+nav.top{position:sticky;top:0;z-index:9;height:54px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:12px;height:54px}
+nav.top a{color:var(--text);text-decoration:none;font-weight:700}
+nav.top a b{color:var(--info)}
+nav.top .back{margin-left:auto;font-weight:400;font-size:14px;color:var(--muted)}
+h1{font-size:clamp(28px,4.4vw,44px);margin:28px 0 4px;line-height:1.25}
+.lead{color:#2a3843;margin:0 0 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.tabs button{appearance:none;font:inherit;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.sit{background:var(--eye-soft);border:1px solid #f0c6c3;border-radius:12px;padding:12px 16px;margin:10px 0}
+.sit b{color:var(--eye)}
+.grid2{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.grid2>div,.charts>div{min-width:0}
+.panel{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:#fff}
+.panel h3{margin:0 0 8px;font-size:16px}
+.ctl{margin:10px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:14px}
+.ctl label b{font-family:var(--mono)}
+.ctl input[type=range]{width:100%}
+.env{border-left:4px solid var(--gfp);padding-left:10px}
+.env h4{color:var(--gfp);margin:6px 0 0;font-size:14px}
+.dec{border-left:4px solid var(--info);padding-left:10px;margin-top:12px}
+.dec h4{color:var(--info);margin:6px 0 0;font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.seg button{appearance:none;font:inherit;font-size:14px;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--info);border-color:var(--info);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.kpi{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--panel)}
+.kpi span{font-size:12px;color:var(--muted);display:block}
+.kpi b{font-size:20px;font-family:var(--mono)}
+.kpi.good{background:var(--gfp-soft);border-color:#9fd1b1}.kpi.good b{color:var(--gfp)}
+.kpi.bad{background:var(--eye-soft);border-color:#e2a29f}.kpi.bad b{color:var(--eye)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.charts .panel{padding:10px}
+.charts h4{margin:0 0 4px;font-size:14px;color:var(--muted)}
+svg{width:100%;height:auto;display:block}
+.code{font:13.5px/1.6 var(--mono);background:#fbfcfd;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;white-space:pre;overflow-x:auto;margin:12px 0}
+.err{color:var(--eye)}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.say{display:flex;gap:8px;align-items:flex-start}
+.say img{width:52px;height:52px;border-radius:10px;border:2px solid var(--cc);background:#fff;flex:none;object-fit:contain}
+.say div{border:1px solid var(--rule);border-left:4px solid var(--cc);border-radius:10px;padding:4px 10px;font-size:14px;background:#fff;min-width:0}
+.say div b{display:block;font-size:12px;color:var(--cc)}
+.say[data-who=doc]{--cc:var(--c-doc)}.say[data-who=asst]{--cc:var(--c-asst)}.say[data-who=fly]{--cc:var(--c-fly)}.say[data-who=robo]{--cc:var(--c-robo)}
+.missions{display:grid;gap:6px;margin:10px 0}
+.mis{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff}
+.mis .st{font-size:20px;line-height:1.2;flex:none}
+.mis.ok{background:var(--gfp-soft);border-color:#9fd1b1}
+.mis small{color:var(--muted);display:block}
+.back2{font-size:14px;color:var(--muted)}
+.wrapup{background:var(--amber-soft);border:1px solid #efd8ad;border-radius:12px;padding:14px 18px;margin:24px 0}
+footer{color:var(--muted);font-size:14px;padding:30px 0 50px;border-top:1px solid var(--rule);margin-top:30px}
+footer a{color:var(--muted)}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.charts,.cast{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Amaliy mashq maydoni — NumPy ni ko‘rib o‘rganish">
+<meta name="dc.title" content="Amaliy mashq maydoni — NumPy ni ko‘rib o‘rganish">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ko'rib o'rganing NumPy — Haru, Sia va Moa bilan massivlar darsi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a href="../">NumPy ni <b>ko‘rib o‘rganish</b></a><span style="color:var(--muted)">· oxirgi bo‘lim</span><a class="back" href="../#outro">← Asosiy matnga</a></div></nav>
+<main class="wrap">
+  <h1>Oxirgi bo‘lim · amaliy mashq maydoni</h1>
+  <p class="lead">O‘rganilgan buyruqlarni xayoliy biznesda o‘zingiz ishlatib ko‘rasiz. <b style="color:var(--gfp)">Yashil</b> — o‘zgartirib bo‘lmaydigan sharoit (mijozlar, ob-havo, nosozlik), <b style="color:var(--info)">ko‘k</b> — sizning qaroringiz. Har bir o‘zgarishda pastdagi NumPy kodi ham o‘zgaradi.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="scene"></div>
+  <div class="wrapup">
+    <b>Uchala sahna birgalikda beradigan savol</b> — bir xil sonlar to‘plamini qaysi o‘q bo‘yicha jamlashingiz, bo‘sh qiymatlarni qanday ko‘rib chiqishingiz va qanday shaklga keltirishingiz natijani o‘zgartiradi. Hisobni NumPy bir soniyada qiladi, lekin <b>nimani hisoblash kerakligini tanlash va natijaning ishonchli ekanini tekshirish</b> sizning vazifangiz.<br>
+    <span style="font-size:14px;color:var(--muted)">Model cheklovi: talabning javobi va sensor shovqini tushuntirish uchun soddalashtirilgan formulalar. Raqamlar o‘quv misoli, investitsion yoki biznes tavsiyasi emas.</span>
+  </div>
+</main>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifadagi tushunchalar, usullar, biologik mosliklar, da’volar va ochiq savollar bir joyga jamlangan. Qidiring, bandni bosib qo‘shnilik aloqalarini ko‘ring va “Tavsifga o‘tish” orqali asosiy matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir nechta sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice/index", "nodes": [{"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "Practice Room", "uz": "Amaliy mashq maydoni"}, "page": "practice/index", "anchor": "#tabs", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "배운 NumPy 명령어를 가상 사업장에서 직접 조작해 보며 써 보는 마지막 장이다.", "uz": "Oʻrgangan NumPy buyruqlarini xayoliy korxonada oʻzingiz boshqarib sinab koʻradigan yakuniy bob."}}, {"id": "lab:concept/environment-vs-decision", "type": "Concept", "label": {"ko": "환경과 내 결정", "en": "Environment vs Decision", "uz": "Muhit va mening qarorim"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "초록색은 바꿀 수 없는 환경(손님, 날씨, 고장)이고 파랑색은 내가 정하는 결정이다.", "uz": "Yashil — oʻzgartirib boʻlmaydigan muhit (mijoz, ob-havo, buzilish), koʻk — oʻzim belgilaydigan qaror."}}, {"id": "lab:method/numpy-array-summary", "type": "Method", "label": {"ko": "NumPy 배열 요약", "en": "NumPy Array Summarization", "uz": "NumPy massivini umumlashtirish"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "같은 숫자 묶음도 어느 축으로 요약하느냐에 따라 결론이 달라진다.", "uz": "Bir xil sonlar toʻplami ham qaysi oʻq boʻyicha umumlashtirilishiga qarab turli xulosa beradi."}}, {"id": "lab:method/missing-value-handling", "type": "Method", "label": {"ko": "빈 값 처리", "en": "Missing Value Handling", "uz": "Boʻsh qiymatlarni qayta ishlash"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "데이터의 빈 값을 어떻게 다루느냐에 따라 계산 결과와 결론이 달라진다.", "uz": "Maʼlumotdagi boʻsh qiymatlar qanday ishlanishiga qarab hisob natijasi va xulosa oʻzgaradi."}}, {"id": "lab:concept/array-shape", "type": "Concept", "label": {"ko": "배열의 모양", "en": "Array Shape", "uz": "Massiv shakli"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "숫자들을 어떤 모양으로 놓느냐에 따라 같은 데이터에서도 다른 결론이 나온다.", "uz": "Sonlar qanday shaklda joylashtirilishiga qarab bir xil maʼlumotdan ham turlicha xulosa chiqadi."}}, {"id": "lab:concept/result-sanity-check", "type": "Concept", "label": {"ko": "결과 타당성 확인", "en": "Result Sanity Check", "uz": "Natija toʻgʻriligini tekshirish"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "계산은 NumPy가 하지만 무엇을 계산할지 고르고 결과가 그럴듯한지 확인하는 일은 사용자의 몫이다.", "uz": "Hisoblashni NumPy qiladi, lekin nimani hisoblashni tanlash va natija ishonarlimi-yoʻqmi tekshirish foydalanuvchining zimmasida."}}, {"id": "lab:limitation/simplified-model", "type": "Limitation", "label": {"ko": "단순화된 모형의 한계", "en": "Simplified Model Limitation", "uz": "Soddalashtirilgan modelning chegaralari"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "수요 반응과 센서 잡음은 설명을 위해 단순하게 만든 식이며 숫자는 교육용 예시다.", "uz": "Talabga reaksiya va sensor shovqini tushuntirish uchun soddalashtirilgan formulalar, sonlar esa oʻquv misoli."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Noise", "uz": "Shovqin"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "센서 잡음은 이 연습장에서 설명용으로 단순하게 만든 식으로 표현된다.", "uz": "Sensor shovqini bu mashq maydonida tushuntirish uchun soddalashtirilgan formula bilan ifodalanadi."}}, {"id": "lab:concept/demand", "type": "Concept", "label": {"ko": "수요", "en": "Demand", "uz": "Talab"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "수요 반응은 연습장에서 설명을 위해 단순하게 만든 식으로 다뤄진다.", "uz": "Talabga reaksiya mashq maydonida tushuntirish uchun soddalashtirilgan formula bilan olinadi."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "uz": "Aniqlik va yoʻqotish koʻrsatkichlari"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering", "uz": "Xususiyat muhandisligi (feature engineering)"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/generalization", "type": "Topic", "label": {"ko": "일반화·과적합", "en": "Generalization and overfitting", "uz": "Umumlashtirish va haddan tashqari moslashish (overfitting)"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/linear-algebra", "type": "Topic", "label": {"ko": "선형대수", "en": "Linear algebra", "uz": "Chiziqli algebra"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/probability-statistics", "type": "Topic", "label": {"ko": "확률·통계", "en": "Probability and statistics", "uz": "Ehtimollik va statistika"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility", "uz": "Takrorlanuvchanlik"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems", "uz": "Qoidaga asoslangan va oʻrganishga asoslangan"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}], "edges": [{"s": "lab:concept/practice-room", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#tabs", "confidence": "low"}, {"s": "lab:concept/environment-vs-decision", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#scene", "confidence": "low"}, {"s": "lab:method/numpy-array-summary", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#scene", "confidence": "low"}, {"s": "lab:method/missing-value-handling", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/array-shape", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/result-sanity-check", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#scene", "confidence": "low"}, {"s": "lab:limitation/simplified-model", "p": "lab:broader", "o": "lab:topic/generalization", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/demand", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/practice-room", "p": "lab:partOf", "o": "lab:method/numpy-array-summary", "anchor": "#tabs", "confidence": "low"}, {"s": "lab:method/numpy-array-summary", "p": "lab:contrastsWith", "o": "lab:concept/array-shape", "anchor": "#scene", "confidence": "low"}, {"s": "lab:method/numpy-array-summary", "p": "lab:evaluatedBy", "o": "lab:concept/result-sanity-check", "anchor": "#scene", "confidence": "low"}, {"s": "lab:method/missing-value-handling", "p": "lab:evaluatedBy", "o": "lab:concept/result-sanity-check", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/mc-noise", "p": "lab:partOf", "o": "lab:limitation/simplified-model", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/demand", "p": "lab:partOf", "o": "lab:limitation/simplified-model", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/environment-vs-decision", "p": "lab:appliesIn", "o": "lab:concept/practice-room", "anchor": "#scene", "confidence": "low"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실전 연습장 — 보면서 배우는 NumPy","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"보면서 배우는 NumPy — 하루·시아·모아의 배열 수업","schema:about":[{"@id":"lab:concept/practice-room"},{"@id":"lab:concept/environment-vs-decision"},{"@id":"lab:method/numpy-array-summary"},{"@id":"lab:method/missing-value-handling"},{"@id":"lab:concept/array-shape"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"Practice Room","@language":"en"}],"skos:definition":[{"@value":"배운 NumPy 명령어를 가상 사업장에서 직접 조작해 보며 써 보는 마지막 장이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#tabs","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}],"lab:partOf":[{"@id":"lab:method/numpy-array-summary"}]},{"@id":"lab:concept/environment-vs-decision","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"환경과 내 결정","@language":"ko"},{"@value":"Environment vs Decision","@language":"en"}],"skos:definition":[{"@value":"초록색은 바꿀 수 없는 환경(손님, 날씨, 고장)이고 파랑색은 내가 정하는 결정이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}],"lab:appliesIn":[{"@id":"lab:concept/practice-room"}]},{"@id":"lab:method/numpy-array-summary","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"NumPy 배열 요약","@language":"ko"},{"@value":"NumPy Array Summarization","@language":"en"}],"skos:definition":[{"@value":"같은 숫자 묶음도 어느 축으로 요약하느냐에 따라 결론이 달라진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}],"lab:contrastsWith":[{"@id":"lab:concept/array-shape"}],"lab:evaluatedBy":[{"@id":"lab:concept/result-sanity-check"}]},{"@id":"lab:method/missing-value-handling","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"빈 값 처리","@language":"ko"},{"@value":"Missing Value Handling","@language":"en"}],"skos:definition":[{"@value":"데이터의 빈 값을 어떻게 다루느냐에 따라 계산 결과와 결론이 달라진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}],"lab:evaluatedBy":[{"@id":"lab:concept/result-sanity-check"}]},{"@id":"lab:concept/array-shape","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배열의 모양","@language":"ko"},{"@value":"Array Shape","@language":"en"}],"skos:definition":[{"@value":"숫자들을 어떤 모양으로 놓느냐에 따라 같은 데이터에서도 다른 결론이 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}]},{"@id":"lab:concept/result-sanity-check","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"결과 타당성 확인","@language":"ko"},{"@value":"Result Sanity Check","@language":"en"}],"skos:definition":[{"@value":"계산은 NumPy가 하지만 무엇을 계산할지 고르고 결과가 그럴듯한지 확인하는 일은 사용자의 몫이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:limitation/simplified-model","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"단순화된 모형의 한계","@language":"ko"},{"@value":"Simplified Model Limitation","@language":"en"}],"skos:definition":[{"@value":"수요 반응과 센서 잡음은 설명을 위해 단순하게 만든 식이며 숫자는 교육용 예시다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/generalization"}],"skos:broader":[{"@id":"lab:topic/generalization"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Noise","@language":"en"}],"skos:definition":[{"@value":"센서 잡음은 이 연습장에서 설명용으로 단순하게 만든 식으로 표현된다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}],"lab:partOf":[{"@id":"lab:limitation/simplified-model"}]},{"@id":"lab:concept/demand","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"수요","@language":"ko"},{"@value":"Demand","@language":"en"}],"skos:definition":[{"@value":"수요 반응은 연습장에서 설명을 위해 단순하게 만든 식으로 다뤄진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}],"lab:partOf":[{"@id":"lab:limitation/simplified-model"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/generalization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"일반화·과적합","@language":"ko"},{"@value":"Generalization and overfitting","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/linear-algebra","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"선형대수","@language":"ko"},{"@value":"Linear algebra","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/probability-statistics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률·통계","@language":"ko"},{"@value":"Probability and statistics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Amaliy mashq maydoni — NumPy ni ko‘rib o‘rganish", "number": "01", "series": "Ko'rib o'rganing NumPy — Haru, Sia va Moa bilan massivlar darsi", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/practice-room", "lab:concept/environment-vs-decision", "lab:method/numpy-array-summary", "lab:method/missing-value-handling", "lab:concept/array-shape"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/numpy_basic_lab/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Koʻrib oʻrganamiz: NumPy — Haru, Sia va Moaning massiv darsi.", "title_ko": "실전 연습장 — 보면서 배우는 NumPy", "series_ko": "보면서 배우는 NumPy — 하루·시아·모아의 배열 수업", "suggestedCitation_ko": "안상선 (2026). 보면서 배우는 NumPy — 하루·시아·모아의 배열 수업.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Matn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari · Qahramonlar © Ahn Sangsun</div></footer>
+<script>
+(function(){
+"use strict";
+function $(s,r){return (r||document).querySelector(s)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var NAMES={doc:"Doktor",asst:"Yordamchi Haru",fly:"Meva pashshasi tadqiqotchisi",robo:"AbaBot"};
+function say(who,mood,text){return '<div class="say" data-who="'+who+'"><img src="../assets/chars/'+who+'_'+mood+'.webp" alt="" aria-hidden="true"><div><b>'+NAMES[who]+'</b>'+text+'</div></div>'}
+function rng(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function fmt(n,d){if(!isFinite(n))return isNaN(n)?"nan":(n>0?"inf":"-inf");return Number(n).toLocaleString("ko-KR",{maximumFractionDigits:d==null?0:d,minimumFractionDigits:d||0})}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+function bars(vals,labels,hi,color,unit){var W=460,H=200,pad=30,mx=Math.max.apply(null,vals.concat([1]));var bw=(W-pad-10)/vals.length;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="ustunli diagramma">';s+='<line x1="'+pad+'" y1="'+(H-24)+'" x2="'+W+'" y2="'+(H-24)+'" stroke="#9aa7b4"/>';
+  vals.forEach(function(v,i){var h=(H-50)*v/mx;var x=pad+i*bw+4;s+='<rect x="'+x+'" y="'+(H-24-h)+'" width="'+(bw-8)+'" height="'+h+'" rx="3" fill="'+(i===hi?"#13733a":color)+'"/>';
+    s+='<text x="'+(x+(bw-8)/2)+'" y="'+(H-8)+'" font-size="12" text-anchor="middle" fill="#5b6874">'+labels[i]+'</text>';
+    s+='<text x="'+(x+(bw-8)/2)+'" y="'+(H-28-h)+'" font-size="11" text-anchor="middle" fill="#16212b">'+fmt(v/(unit||1),unit?1:0)+'</text>'});
+  return s+'</svg>'}
+function heat(M,rowL,colL,fmtf){var R=M.length,C=M[0].length,cw=Math.min(52,420/C),ch=26,W=60+C*cw,H=24+R*ch;var mx=Math.max.apply(null,[].concat.apply([],M).filter(isFinite).concat([1]));
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="jadval issiqlik xaritasi">';colL.forEach(function(c,j){s+='<text x="'+(60+j*cw+cw/2)+'" y="16" font-size="11" text-anchor="middle" fill="#5b6874">'+c+'</text>'});
+  M.forEach(function(r,i){s+='<text x="54" y="'+(24+i*ch+17)+'" font-size="11" text-anchor="end" fill="#5b6874">'+rowL[i]+'</text>';r.forEach(function(v,j){var a=isFinite(v)?0.12+0.78*v/mx:0;s+='<rect x="'+(60+j*cw+1)+'" y="'+(24+i*ch+1)+'" width="'+(cw-2)+'" height="'+(ch-2)+'" rx="3" fill="rgba(30,85,200,'+a.toFixed(2)+')" stroke="#d5dbe2"/>';
+    s+='<text x="'+(60+j*cw+cw/2)+'" y="'+(24+i*ch+17)+'" font-size="10.5" text-anchor="middle" fill="'+(a>0.55?"#fff":"#16212b")+'">'+fmtf(v)+'</text>'})});return s+'</svg>'}
+function slider(id,lab,min,max,step,val,unit){return '<div class="ctl"><label for="'+id+'">'+lab+' <b id="'+id+'v"></b></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></div>'}
+
+/* ───────── 장면 1: 카페 매출 (브로드캐스팅 · axis · argmax) ───────── */
+var DAYS=["Du","Se","Ch","Pa","Ju","Sh","Ya"],MENU=["Amerikano","Latte","Pechenye"],REF=[4500,5000,3000];
+var BASE=[[40,35,38,42,50,70,65],[25,22,24,27,33,48,45],[15,12,14,16,22,35,30]];
+function cafe(root){
+  root.innerHTML='<div class="sit"><b>Vaziyat</b> — Koi kafesining bir haftalik sotuv yozuvi bor (menyu 3 × kun 7). Narxni oshirsak, bir piyola daromad ortadi, lekin mijozlar kamayadi. Haftalik daromadi eng katta bo‘ladigan narxni toping. <span class="back2">Qayerda o‘rganilgan: <a href="../#broadcast">5-bo‘lim translatsiya</a> · <a href="../#sum_axis">6-bo‘lim yig‘indi va o‘q</a> · <a href="../#min_max_arg">argmax</a></span></div>'+
+  '<div class="grid2"><div class="panel"><h3>Boshqaruv paneli</h3><div class="env"><h4>Muhit (o‘zgartirib bo‘lmaydigan shartlar)</h4>'+slider("wk","Dam olish kunlari mijoz koeffitsienti",1,2,0.1,1.2)+slider("rain","Chorshanba yomg‘ir (mijoz kamayishi %)",0,60,5,0)+'</div>'+
+  '<div class="dec"><h4>Mening qarorim · narx (so\'m)</h4>'+MENU.map(function(m,i){return slider("p"+i,m,1500,7000,100,[6200,6500,1800][i])}).join("")+'</div>'+
+  '<div class="dec"><h4>Viktorina · Kun bo\'yicha menyu yig\'indisi eng katta bo\'lgan menyu qaysi? (axis=1)</h4><div class="seg" id="pick">'+MENU.map(function(m,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+m+'</button>'}).join("")+'</div></div></div>'+
+  '<div><div class="kpis" id="k"></div><div class="charts"><div class="panel"><h4>Menyu × kun savdo jadvali (ming so\'m)</h4><div id="h"></div></div><div class="panel"><h4>Kunlik savdo = sum(axis=0) (ming so\'m)</h4><div id="b"></div></div></div>'+
+  '<div class="code" id="code"></div><div class="cast" id="cast"></div><h3 style="margin:8px 0 0">Topshiriqlar</h3><div class="missions" id="mis"></div></div></div>';
+  var touched=false,picked=-1,wkSeen=false;
+  function demand(p,ref){return Math.max(0,1.6-p/ref)}   // 가격 반응 (설명용 단순 식)
+  function calc(P,wk,rain){var mult=DAYS.map(function(d,j){return (j>=5?wk:1)*(j===2?1-rain/100:1)});
+    var Q=BASE.map(function(r,i){return r.map(function(b,j){return b*mult[j]*demand(P[i],REF[i])})});
+    var Rv=Q.map(function(r,i){return r.map(function(q){return q*P[i]})});
+    var day=DAYS.map(function(d,j){return sum(Rv.map(function(r){return r[j]}))});var menu=Rv.map(sum);return {Q:Q,R:Rv,day:day,menu:menu,total:sum(menu)}}
+  function upd(){var wk=+$("#wk").value,rain=+$("#rain").value,P=[0,1,2].map(function(i){return +$("#p"+i).value});
+    $("#wkv").textContent="×"+wk.toFixed(1);$("#rainv").textContent=rain+"%";P.forEach(function(p,i){$("#p"+i+"v").textContent=fmt(p)+"so'm"});
+    if(wk>=1.6)wkSeen=true;
+    var r=calc(P,wk,rain);var opt=calc(REF.map(function(x){return 0.8*x}),wk,rain);var ratio=r.total/opt.total;var best=r.day.indexOf(Math.max.apply(null,r.day));var bestMenu=r.menu.indexOf(Math.max.apply(null,r.menu));
+    $("#k").innerHTML='<div class="kpi '+(ratio>=.98?"good":ratio<.85?"bad":"")+'"><span>Haftalik savdo</span><b>'+fmt(r.total/1e4,1)+'ming</b></div><div class="kpi"><span>Optimalga nisbatan</span><b>'+fmt(ratio*100,1)+'%</b></div><div class="kpi"><span>Eng yaxshi kun argmax</span><b>'+DAYS[best]+'</b></div><div class="kpi"><span>Kunlik o\'rtacha mean</span><b>'+fmt(r.total/7/1e4,1)+'ming</b></div>';
+    $("#h").innerHTML=heat(r.R,MENU,DAYS,function(v){return fmt(v/1e4,0)});$("#b").innerHTML=bars(r.day,DAYS,best,"#7fa3e6",1e4);
+    $("#code").textContent='import numpy as np\nbase = np.array('+JSON.stringify(BASE)+')      # 3 ta menyu × 7 kun\nmult = np.array(['+DAYS.map(function(d,j){return ((j>=5?wk:1)*(j===2?1-rain/100:1)).toFixed(2)}).join(", ")+'])   # kun koeffitsiyenti (7,)\nprice = np.array(['+P.join(", ")+'])        # menyu narxlari (3,)\nref = np.array([4500, 5000, 3000])\nqty = base * mult * np.clip(1.6 - price / ref, 0, None)[:, None]   # (3,7)*(7,)*(3,1)\nrev = qty * price[:, None]               # menyu×kun savdo\nprint(rev.sum())                         # haftalik savdo ≈ '+Math.round(r.total)+'\nprint(rev.sum(axis=0).argmax())          # eng yaxshi kun = '+best+' ('+DAYS[best]+')\nprint(rev.sum(axis=1))                   # menyu bo\'yicha yig\'indi';
+    var cast=[];cast.push(say("asst","report","Haftalik savdo "+fmt(r.total/1e4,1)+"ming so'm, eng yaxshi kun "+DAYS[best]+"kuni."));
+    cast.push(ratio>=.98?say("doc","judge","Optimal atrofida. Narxni oshirsangiz ham, tushirsangiz ham savdo kamayadigan nuqta."):say("doc","think","Hali optimal emas. Narxni bir-bir siljitib, savdo oshadigan tomonni toping."));
+    cast.push(P.some(function(p,i){return p>REF[i]*1.2})?say("robo","coin","Bip, qimmatroq bo'lsa ko'proq ishlanmaydimi? Yana oshiring!"):say("robo","calc","Bip, mijozlar soni × narx… hisoblanyapti."));
+    cast.push(wkSeen?say("fly","point","Dam olish kunlari mijozlar ko'paysa ham optimal narx o'zgarmadi. Koeffitsiyent hamma narxga bir xil ko'paytiriladi-ku."):say("fly","point","Dam olish koeffitsiyentini 1.6 dan oshiring. Optimal narx o'zgarar-o'zgarmasligini tekshiring."));
+    $("#cast").innerHTML=cast.join("");
+    var m=[[touched&&ratio>=.98,"Optimalni top","Haftalik savdoni optimalning 98% va undan yuqori qiling (optimal narx bazaviy narxning 80% atrofida)"],
+           [touched&&wkSeen&&ratio>=.98,"Shartlar o'zgarganda ham saqlanadimi","Dam olish koeffitsiyentini 1.6 dan oshirganda ham 98% va undan yuqori saqlang"],
+           [picked===bestMenu&&picked>=0,"O'qni tanlang","Menyu bo'yicha yig'indisi (axis=1) eng katta menyuni toping"+(picked>=0&&picked!==bestMenu?" — qaytadan! Kun emas, menyu yo'nalishi":"")]];
+    $("#mis").innerHTML=m.map(function(x){return '<div class="mis'+(x[0]?" ok":"")+'"><span class="st">'+(x[0]?"✅":"⬜")+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>'}).join("");
+    window.__cafe={ratio:ratio,best:best,bestMenu:bestMenu,m:m.map(function(x){return x[0]})}}
+  root.querySelectorAll("input").forEach(function(i){i.addEventListener("input",function(){touched=true;upd()})});
+  root.querySelectorAll("#pick button").forEach(function(b){b.onclick=function(){picked=+b.dataset.i;root.querySelectorAll("#pick button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});upd()}});
+  upd()}
+
+/* ───────── 장면 2: 센서 정리 (nan · inf · 마스크 · 평균) ───────── */
+function sensor(root){
+  root.innerHTML='<div class="sit"><b>Vaziyat</b> — laboratoriya harorat datchigi 24 soatlik yozuv yubordi. Haqiqiy o\'rtacha harorat 22.0℃, lekin yozuvda bo\'sh qiymat (nan), nosoz qiymat (inf) va keskin qiymatlar bor. Ishlov usulini tanlab, o\'rtachani haqiqiy qiymatga yaqinlashtiring. <span class="back2">O\'rganilgan joy: <a href="../#nan_inf">8-qism: bo\'sh qiymat va cheksizlik</a> · <a href="../#mask">3-qism: maska</a></span></div>'+
+  '<div class="grid2"><div class="panel"><h3>Boshqaruv paneli</h3><div class="env"><h4>Muhit</h4>'+slider("nz","O'lchov shovqini (℃)",0.2,2,0.1,0.6)+slider("nn","Bo'sh qiymat (nan) soni",0,5,1,3)+'</div>'+
+  '<div class="dec"><h4>Mening qarorim · bo\'sh qiymatlarga ishlov</h4><div class="seg" id="pol"><button type="button" data-v="keep" aria-pressed="true">Shundayligicha mean</button><button type="button" data-v="zero" aria-pressed="false">0 bilan to\'ldirish</button><button type="button" data-v="drop" aria-pressed="false">isfinite bilan chiqarish</button></div></div>'+
+  '<div class="dec"><h4>Mening qarorim · keskin qiymat mezoni (chiqarish yoki to\'ldirishda)</h4>'+slider("th","Bu haroratdan yuqori bo'lsa chiqariladi (℃)",25,90,1,90)+'</div></div>'+
+  '<div><div class="kpis" id="k"></div><div class="charts"><div class="panel"><h4>Soatlik yozuvlar (qizil = hisobdan chiqqan qiymat)</h4><div id="ts"></div></div><div class="panel"><h4>Hisoblangan o\'rtacha va haqiqiy 22.0℃</h4><div id="mb"></div></div></div>'+
+  '<div class="code" id="code"></div><div class="cast" id="cast"></div><h3 style="margin:8px 0 0">Topshiriqlar</h3><div class="missions" id="mis"></div></div></div>';
+  var pol="keep",touched=false,sawZero=false;
+  function data(nz,nn){var r=rng(7);var x=[];for(var i=0;i<24;i++){var u=r(),v=r();x.push(22+nz*Math.sqrt(-2*Math.log(u+1e-12))*Math.cos(6.2832*v))}
+    var spots=[3,9,14,19,21];for(var k=0;k<nn;k++)x[spots[k]]=NaN;x[11]=Infinity;x[17]=45;return x}
+  function upd(){var nz=+$("#nz").value,nn=+$("#nn").value,th=+$("#th").value;$("#nzv").textContent=nz.toFixed(1)+"℃";$("#nnv").textContent=nn+"ta";$("#thv").textContent=th+"℃";
+    var x=data(nz,nn);var used=[],drop=[];
+    x.forEach(function(v,i){var w=v;if(pol==="zero"&&isNaN(w))w=0;
+      var bad=pol==="keep"?false:!(w<=th);   /* 그대로: 아무것도 빼지 않음. 나머지: nan·inf·기준 초과를 뺌 (w<=th가 거짓) */
+      if(bad)drop.push(i);else used.push(w)});
+    var mean=used.length?sum(used)/used.length:NaN;var err=Math.abs(mean-22);
+    if(pol==="zero"&&touched&&err>1)sawZero=true;
+    $("#k").innerHTML='<div class="kpi"><span>Hisobga olingan qiymatlar</span><b>'+used.length+' / 24</b></div><div class="kpi '+(isFinite(err)&&err<=.3?"good":"bad")+'"><span>Hisoblangan o\'rtacha</span><b>'+fmt(mean,2)+'</b></div><div class="kpi '+(isFinite(err)&&err<=.3?"good":"bad")+'"><span>Haqiqiy qiymatdan farq</span><b>'+(isFinite(err)?fmt(err,2):"hisoblab bo'lmaydi")+'</b></div><div class="kpi"><span>Chiqarilgan qiymatlar</span><b>'+drop.length+'ta</b></div>';
+    var W=460,H=200,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Soatlik harorat nuqtali grafigi"><line x1="30" y1="'+(H-20)+'" x2="'+W+'" y2="'+(H-20)+'" stroke="#9aa7b4"/>';
+    function Y(v){return H-20-(Math.min(v,40)-10)/30*(H-40)}
+    s+='<line x1="30" x2="'+W+'" y1="'+Y(22)+'" y2="'+Y(22)+'" stroke="#13733a" stroke-dasharray="4 3"/><text x="34" y="'+(Y(22)-4)+'" font-size="11" fill="#13733a">haqiqiy 22</text>';
+    if(th<40)s+='<line x1="30" x2="'+W+'" y1="'+Y(th)+'" y2="'+Y(th)+'" stroke="#1e55c8" stroke-dasharray="2 3"/>';
+    x.forEach(function(v,i){var cx=36+i*(W-46)/23;var dr=drop.indexOf(i)>=0;
+      if(isNaN(v)){s+='<text x="'+cx+'" y="'+(H-26)+'" font-size="10" text-anchor="middle" fill="'+(pol==="zero"?"#a35c00":dr?"#c9302c":"#5b6874")+'">'+(pol==="zero"?"0":"nan")+'</text>'}
+      else if(!isFinite(v)){s+='<text x="'+cx+'" y="16" font-size="10" text-anchor="middle" fill="'+(dr?"#c9302c":"#5b6874")+'">inf</text>'}
+      else{s+='<circle cx="'+cx+'" cy="'+Y(v)+'" r="4.5" fill="'+(dr?"#c9302c":"#1e55c8")+'"/>'+(v>40?'<text x="'+cx+'" y="'+(Y(v)-8)+'" font-size="10" text-anchor="middle" fill="#5b6874">'+fmt(v)+'</text>':"")}});
+    $("#ts").innerHTML=s+'</svg>';
+    $("#mb").innerHTML=bars([isFinite(mean)?Math.max(0,Math.min(mean,60)):0,22],["Hisoblangan o'rtacha","Haqiqiy qiymat"],isFinite(err)&&err<=.3?0:-1,"#c9302c");
+    var code='import numpy as np\nx = np.array([...])                # 24 soatlik yozuv (nan '+nn+'ta, inf 1 ta, 45.0 1 ta)\n';
+    if(pol==="keep")code+='m = x.mean()                       # bitta nan bo\'lsa nan, inf bo\'lsa inf chiqadi\n';
+    if(pol==="zero")code+='y = np.where(np.isnan(x), 0, x)    # bo\'sh qiymatni 0 qilish\nm = y[y <= '+th+'].mean()          # inf va '+th+'℃ dan yuqorilari chiqariladi\n';
+    if(pol==="drop")code+='y = x[np.isfinite(x)]              # nan va inf ni chiqarish\nm = y[y <= '+th+'].mean()          # '+th+'℃ dan yuqorilarini ham chiqarish\n';
+    code+='print(m)                           # → '+fmt(mean,3);$("#code").textContent=code;
+    var c=[];c.push(say("asst","report","24 ta yozuvdan "+used.length+"ta bilan hisoblab o‘rtacha "+fmt(mean,2)+"℃ bo'ldi."));
+    c.push(isFinite(err)&&err<=.3?say("doc","judge","haqiqiy qiymatdan "+fmt(err,2)+"℃ farq. Yaxshi tartibga keltirdingiz."):say("doc","think",pol==="zero"?"Bo'sh qiymatni 0℃ bilan to'ldirsangiz, 'juda sovuq soat' paydo bo'lib o'rtacha pasayadi.":"O'rtacha haqiqiy qiymatdan uzoqlashdi. Qaysi qiymat aralashganini grafikdan ko'ring."));
+    c.push(say("robo",th>=46?"coin":"calc",th>=46?"Bip, 45℃ ham yozuv-ku. Hammasini qo'shish kerak, to'g'ri bo'ladi!":"Bip, faqat chegaradan pastini olyapman."));
+    c.push(say("fly","point",th>=46?"45℃ laboratoriya? Avval shu qiymatga shubha qiling. Chegarani pasaytiring.":"Chegarani juda pasaytirsangiz, to'g'ri qiymatlar ham chiqib ketadi. Nechta chiqarganingizga ham qarang."));
+    $("#cast").innerHTML=c.join("");
+    var m=[[touched&&isFinite(err)&&err<=.3,"Haqiqiyga yaqin","O'rtacha va haqiqiy qiymat farqi 0.3℃ dan kam"],[sawZero,"Tuzoqni kuzatish","'0 bilan to'ldirish'ni tanlab, o'rtacha 1℃ dan ko'proq buzilishini ko'ring"],[touched&&nz>=1.5&&isFinite(err)&&err<=.5,"Shovqin kuchayganda ham","O'lchov shovqini 1.5℃ va undan yuqori bo'lganda ham farq 0.5℃ dan kam saqlansin"]];
+    $("#mis").innerHTML=m.map(function(x){return '<div class="mis'+(x[0]?" ok":"")+'"><span class="st">'+(x[0]?"✅":"⬜")+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>'}).join("");
+    window.__sensor={mean:mean,err:err,m:m.map(function(x){return x[0]})}}
+  root.querySelectorAll("input").forEach(function(i){i.addEventListener("input",function(){touched=true;upd()})});
+  root.querySelectorAll("#pol button").forEach(function(b){b.onclick=function(){pol=b.dataset.v;touched=true;root.querySelectorAll("#pol button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});upd()}});
+  upd()}
+
+/* ───────── 장면 3: 모양 맞추기 (reshape · axis) ───────── */
+function shape(root){
+  var MON=[]; (function(){var r=rng(11);for(var i=0;i<24;i++)MON.push(Math.round(80+30*Math.sin(i/12*6.283)+r()*20))})();
+  root.innerHTML='<div class="sit"><b>Vaziyat</b> — 2 yillik oylik savdo 24 ta raqam bir qatorda keldi. Direktor chorakma-chorak va yillik yig\'indi istaydi. Qator sonini tanlab jadval shaklini yarating, qaysi o\'q bo\'yicha yig\'ishni belgilang. <span class="back2">O\'rganilgan joy: <a href="../#reshape">4-qism: reshape</a> · <a href="../#sum_axis">6-qism: yig\'indi va o\'qlar</a></span></div>'+
+  '<div class="grid2"><div class="panel"><h3>Boshqaruv paneli</h3><div class="env"><h4>Muhit</h4><p style="margin:4px 0;font-size:14px">Elementlar soni 24 ta qat\'iy (oylik savdo, million so\'m)</p></div>'+
+  '<div class="dec"><h4>Mening qarorim · shakl</h4>'+slider("rows","Qatorlar soni (reshape(qator, -1))",1,24,1,4)+'</div><div class="dec"><h4>Mening qarorim · qaysi o\'q bo\'yicha yig\'ish</h4><div class="seg" id="ax"><button type="button" data-v="0" aria-pressed="false">axis=0 (vertikal)</button><button type="button" data-v="1" aria-pressed="true">axis=1 (gorizontal)</button></div></div></div>'+
+  '<div><div class="kpis" id="k"></div><div class="charts"><div class="panel"><h4>reshape natijasi</h4><div id="h"></div></div><div class="panel"><h4>sum(o\'q) natijasi</h4><div id="b"></div></div></div>'+
+  '<div class="code" id="code"></div><div class="cast" id="cast"></div><h3 style="margin:8px 0 0">Topshiriqlar</h3><div class="missions" id="mis"></div></div></div>';
+  var ax=1,touched=false,sawErr=false,okQ=false,okY=false;
+  function upd(){var R=+$("#rows").value;$("#rowsv").textContent=R+"qator";var ok=24%R===0;var C=ok?24/R:0;
+    if(!ok&&touched)sawErr=true;
+    var code='import numpy as np\nmonth = np.array([...])     # 24 ta\nt = month.reshape('+R+', -1)\n';
+    if(!ok){$("#k").innerHTML='<div class="kpi bad"><span>shape</span><b>xato</b></div><div class="kpi bad"><span>24 ÷ '+R+'</span><b>'+fmt(24/R,2)+'</b></div><div class="kpi"><span>Bo\'linadimi</span><b>yo\'q</b></div><div class="kpi"><span>Yig\'indi soni</span><b>-</b></div>';
+      $("#h").innerHTML='<p class="err" style="font-family:var(--mono);font-size:13px">ValueError: cannot reshape array of size 24 into shape ('+R+',newaxis)</p>';$("#b").innerHTML="";
+      $("#code").innerHTML=code.replace(/</g,"&lt;")+'<span class="err"># ValueError: 24 '+R+'ga bo‘linmaydi</span>';}
+    else{var T=[];for(var i=0;i<R;i++)T.push(MON.slice(i*C,(i+1)*C));var S=ax===0?T[0].map(function(_,j){return sum(T.map(function(r){return r[j]}))}):T.map(sum);
+      if(R===8&&ax===1&&touched)okQ=true;if(R===2&&ax===1&&touched)okY=true;
+      $("#k").innerHTML='<div class="kpi good"><span>shape</span><b>('+R+', '+C+')</b></div><div class="kpi"><span>axis</span><b>'+ax+'</b></div><div class="kpi"><span>Natija uzunligi</span><b>'+S.length+'</b></div><div class="kpi"><span>Jami (o\'zgarmaydi)</span><b>'+sum(S)+'</b></div>';
+      $("#h").innerHTML=heat(T,T.map(function(_,i){return "qator "+i}),T[0].map(function(_,j){return String(j)}),function(v){return v});
+      $("#b").innerHTML=bars(S,S.map(function(_,i){return (ax===0?"ustun":"qator")+i}),-1,"#7fa3e6");
+      $("#code").textContent=code+'s = t.sum(axis='+ax+')       # shakl ('+S.length+',)\nprint(s)'}
+    var c=[];c.push(ok?say("asst","report","("+R+", "+C+") jadval bo'ladi. axis="+ax+"bilan qo‘shsak, son "+(ok?(ax===0?C:R):0)+"ta son chiqadi."):say("asst","shock","24 ni "+R+"ga bo‘linmagani uchun xato chiqadi."));
+    c.push(okQ&&okY?say("doc","judge","Chorak ham, yil ham tuzdingiz. Shakl va o'q — ikkisini ham o'qiy oldingiz."):say("doc","think","Chorak uch oydan iborat, demak necha qator bo'lishi kerak? Qator ichidagini yig'ish uchun qaysi o'q?"));
+    c.push(say("robo",ok?"calc":"blush",ok?"Bip, shaklni o'zgartirsangiz ham jami o'zgarmaydi. Bu aniq!":"Bip… qator ko'paytirsam hammasi chiqadi deb o'ylagandim."));
+    c.push(say("fly","point",ax===0?"axis=0 bo'lsa qator yo'qoladi. Siz yig'ayotgan yo'nalish direktor istagan yo'nalishmi?":"Avval bitta qator nimani anglatishini ayting. Shunda o'qni tanlash osonlashadi."));
+    $("#cast").innerHTML=c.join("");
+    var m=[[okQ,"Chorakma-chorak yig'indi","(8, 3) shaklini yaratib, axis=1 bo'yicha yig'ib 8 ta chorak yig'indisini oling"],[sawErr,"Tuzoqni kuzatish","24 ga bo'linmaydigan qator soni (masalan 5) ni tanlab xatoni ko'ring"],[okY,"Yillik yig'indi","(2, 12) shaklda axis=1 bo'yicha ikki yil yig'indisini oling"]];
+    $("#mis").innerHTML=m.map(function(x){return '<div class="mis'+(x[0]?" ok":"")+'"><span class="st">'+(x[0]?"✅":"⬜")+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>'}).join("");
+    window.__shape={m:m.map(function(x){return x[0]})}}
+  $("#rows").addEventListener("input",function(){touched=true;upd()});
+  root.querySelectorAll("#ax button").forEach(function(b){b.onclick=function(){ax=+b.dataset.v;touched=true;root.querySelectorAll("#ax button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});upd()}});
+  upd()}
+
+var SCENES=[["cafe","☕ Kafe savdosi",cafe],["sensor","🌡 Datchik tartibi",sensor],["shape","🧩 Shaklni moslash",shape]];
+function open(key){var s=SCENES.filter(function(x){return x[0]===key})[0]||SCENES[0];$("#tabs").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.k===s[0]?"true":"false")});
+  var root=$("#scene");root.innerHTML="";var d=el("div");root.appendChild(d);s[2](d);if(location.hash!=="#"+s[0])history.replaceState(null,"","#"+s[0])}
+SCENES.forEach(function(s){var b=el("button",null,s[1]);b.type="button";b.setAttribute("role","tab");b.dataset.k=s[0];b.onclick=function(){open(s[0])};$("#tabs").appendChild(b)});
+window.addEventListener("hashchange",function(){open(location.hash.slice(1))});
+open(location.hash.slice(1));
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
